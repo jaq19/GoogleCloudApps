@@ -1,0 +1,464 @@
+1
+00:00:00,740 --> 00:00:04,626
+Hello everybody, and welcome to my demo video.
+
+2
+00:00:05,880 --> 00:00:11,766
+Today, we will deploy an application to
+Google App Engine on Google Cloud.
+
+3
+00:00:15,240 --> 00:00:18,697
+First, go to the Google Cloud dashboard.
+
+4
+00:00:19,900 --> 00:00:24,500
+If you haven't created an account
+yet, create one first.
+
+5
+00:00:24,820 --> 00:00:27,792
+It will take you to a billing page,
+
+6
+00:00:27,792 --> 00:00:32,377
+where you enter your payment and personal information.
+
+7
+00:00:33,220 --> 00:00:38,150
+I already completed that step, so I
+don't need to do it again.
+
+8
+00:00:38,200 --> 00:00:43,086
+From the main page, you will see the
+Google Cloud dashboard.
+
+9
+00:00:46,680 --> 00:00:50,637
+I already created and deployed one application,
+
+10
+00:00:51,400 --> 00:00:55,929
+so it shows up here. Now, we will
+create a new project.
+
+11
+00:00:59,780 --> 00:01:03,023
+Next, we give the new project a name.
+
+12
+00:01:10,100 --> 00:01:15,986
+For the purpose of this project, we do not
+need to choose an organization,
+
+13
+00:01:16,800 --> 00:01:21,257
+so I will leave the default value as "No organization"
+
+14
+00:01:22,600 --> 00:01:25,771
+and go ahead and create the project.
+
+15
+00:01:32,260 --> 00:01:35,503
+It's now creating the second project.
+
+16
+00:01:36,180 --> 00:01:38,550
+Then we select the project.
+
+17
+00:01:38,600 --> 00:01:45,486
+This was my first project, and this is my second
+one, so we'll work with the second one.
+
+18
+00:01:45,980 --> 00:01:51,009
+Now, from your dashboard, click the
+Activate Cloud Shell icon.
+
+19
+00:01:57,400 --> 00:02:01,857
+Cloud Shell may ask you to authorize some permissions.
+
+20
+00:02:02,360 --> 00:02:08,103
+Now that the new project has been created,
+let's look at the project ID.
+
+21
+00:02:20,520 --> 00:02:25,977
+Cloud Shell usually displays it in the
+prompt, right here in yellow.
+
+22
+00:02:30,480 --> 00:02:34,151
+We can also print it to check what we have.
+
+23
+00:02:40,540 --> 00:02:45,211
+This is our project ID, and we
+need to save it for later.
+
+24
+00:02:48,560 --> 00:02:54,374
+Next, I am going to set my project ID,
+which is vaulted-broker-515206-f8.
+
+25
+00:03:04,900 --> 00:03:09,286
+I'm going to save it in a variable called PROJECT_ID.
+
+26
+00:03:12,120 --> 00:03:17,720
+Then every time we type $PROJECT_ID, it
+fills in the ID automatically.
+
+27
+00:03:39,760 --> 00:03:46,431
+Now, if we echo the variable, it shows the
+project ID. Everything is set to continue.
+
+28
+00:03:53,480 --> 00:03:56,622
+Now that we have that out of the way,
+
+29
+00:03:56,622 --> 00:04:01,037
+the next step is to turn on the APIs in Cloud Shell.
+
+30
+00:04:03,560 --> 00:04:08,231
+This command enables the App
+Engine and Cloud Build APIs.
+
+31
+00:04:10,620 --> 00:04:14,149
+It finished successfully, so that's good.
+
+32
+00:04:16,450 --> 00:04:23,050
+Next, we will create a new directory called
+appengine-demo, and then change into it.
+
+33
+00:04:31,500 --> 00:04:35,029
+You can see we are now in that directory.
+
+34
+00:04:37,320 --> 00:04:40,349
+Now we need to create a few files.
+
+35
+00:04:43,360 --> 00:04:48,317
+First, we will create main.py, which
+is where our code lives.
+
+36
+00:04:54,720 --> 00:04:57,534
+I already have the file set up.
+
+37
+00:04:58,220 --> 00:05:01,606
+You do not need to use this exact code.
+
+38
+00:05:04,920 --> 00:05:10,091
+You can create your own app. This one
+is just for demo purposes.
+
+39
+00:05:13,200 --> 00:05:19,586
+It doesn't have to be the same; you can build
+your own app in your own main file.
+
+40
+00:05:20,460 --> 00:05:22,703
+So, that's what I have.
+
+41
+00:05:25,140 --> 00:05:27,597
+The file has been created.
+
+42
+00:05:28,880 --> 00:05:34,123
+Now, we check that the file is
+complete, and it looks like it is.
+
+43
+00:05:41,260 --> 00:05:48,074
+Next, we need to create two more files inside the
+appengine-demo folder in Cloud Shell.
+
+44
+00:05:53,520 --> 00:05:56,406
+I already have these two set up.
+
+45
+00:05:59,980 --> 00:06:04,937
+After main.py, we create
+requirements.txt, and then app.yaml.
+
+46
+00:06:17,360 --> 00:06:21,889
+Then we make sure all the files
+were created correctly.
+
+47
+00:06:29,360 --> 00:06:33,889
+So, we run ls and cat on
+requirements.txt and app.yaml,
+
+48
+00:06:35,880 --> 00:06:38,837
+and we can see they show up here.
+
+49
+00:06:40,400 --> 00:06:44,929
+These are all our requirements,
+so we are looking good.
+
+50
+00:06:47,140 --> 00:06:51,097
+Next, we will test the app before we deploy it.
+
+51
+00:06:52,820 --> 00:06:55,920
+First, we install the requirements.
+
+52
+00:06:58,540 --> 00:07:05,426
+Since I already created the first application,
+these requirements are already satisfied,
+
+53
+00:07:05,980 --> 00:07:09,937
+so the output might look different on your end.
+
+54
+00:07:10,460 --> 00:07:15,131
+Now, we will run main.py to see if
+it's working properly.
+
+55
+00:07:17,660 --> 00:07:22,689
+We wait a few seconds, and then open
+Web Preview on port 8080.
+
+56
+00:07:32,660 --> 00:07:34,331
+And here we go.
+
+57
+00:07:36,040 --> 00:07:40,497
+This is a small game that I created in my Python file.
+
+58
+00:07:43,500 --> 00:07:49,814
+It doesn't have to be the same on your end;
+you can create your own application.
+
+59
+00:07:50,000 --> 00:07:56,386
+I thought it would be something different and
+fun to create. I hope you enjoy it.
+
+60
+00:08:01,340 --> 00:08:05,083
+The goal of the game is to catch the clouds.
+
+61
+00:08:14,600 --> 00:08:16,200
+We go back,
+
+62
+00:08:18,680 --> 00:08:21,637
+and then we can press Play Again.
+
+63
+00:08:25,240 --> 00:08:28,054
+So, the application is working.
+
+64
+00:08:36,840 --> 00:08:41,797
+Here we can see that the application
+is running successfully.
+
+65
+00:08:47,220 --> 00:08:52,677
+But it is running locally in Cloud
+Shell. It's not in the cloud yet.
+
+66
+00:08:53,540 --> 00:09:00,354
+The next step is to create the App Engine
+application so we can deploy it to the cloud.
+
+67
+00:09:04,940 --> 00:09:09,326
+First, we stop the local server by pressing Ctrl + C.
+
+68
+00:09:13,380 --> 00:09:15,909
+Then the application stops.
+
+69
+00:09:23,440 --> 00:09:27,397
+Now, we will create the App Engine application.
+
+70
+00:09:29,620 --> 00:09:32,506
+We will use the region us-west2.
+
+71
+00:09:42,360 --> 00:09:47,603
+Things can go wrong here, so let's
+hope we get a success message.
+
+72
+00:09:50,900 --> 00:09:54,500
+And there it is: "The app is now created."
+
+73
+00:10:01,880 --> 00:10:08,266
+Next, we need to grant the storage permission
+for this newly created application.
+
+74
+00:10:19,120 --> 00:10:22,791
+I already set my project ID and everything.
+
+75
+00:10:25,240 --> 00:10:29,911
+This is the command that grants
+the required permissions.
+
+76
+00:10:36,440 --> 00:10:41,469
+It shows all these bindings, and
+everything looks good so far.
+
+77
+00:10:43,500 --> 00:10:47,886
+Now, let's check that the main files are still there.
+
+78
+00:10:49,180 --> 00:10:51,137
+We are ready to go.
+
+79
+00:10:56,520 --> 00:11:02,406
+We have app.yaml, main.py and requirements.txt,
+so we are ready to deploy.
+
+80
+00:11:07,200 --> 00:11:11,443
+When we deploy, we will see the deployment details.
+
+81
+00:11:22,200 --> 00:11:23,800
+Looks good.
+
+82
+00:11:24,960 --> 00:11:26,774
+Now, press Enter.
+
+83
+00:11:30,300 --> 00:11:32,900
+To continue, type Y for yes.
+
+84
+00:11:37,660 --> 00:11:42,474
+Hopefully this works. Sometimes the
+deploy runs into errors
+
+85
+00:11:44,560 --> 00:11:49,660
+related to build permissions or other
+permissions you may need.
+
+86
+00:11:52,620 --> 00:11:58,411
+So, we just wait. I'll pause the
+recording and resume when it's done,
+
+87
+00:11:58,411 --> 00:12:00,677
+so we don't waste any time.
+
+88
+00:12:02,740 --> 00:12:06,983
+As I suspected, we got an error. I will address it.
+
+89
+00:12:13,180 --> 00:12:16,280
+We will check our list of services.
+
+90
+00:12:21,980 --> 00:12:24,651
+Then we will try to redeploy,
+
+91
+00:12:28,560 --> 00:12:32,374
+but this time we will use the --quiet option.
+
+92
+00:12:41,760 --> 00:12:47,081
+This usually takes three to ten
+minutes depending on your system,
+
+93
+00:12:47,081 --> 00:12:51,174
+so I'll pause the video and resume when it's done.
+
+94
+00:12:56,760 --> 00:13:00,431
+Alright, it looks like it worked this time.
+
+95
+00:13:03,540 --> 00:13:09,140
+Next, we will find where the app is
+located. We are looking for a URL.
+
+96
+00:13:17,000 --> 00:13:19,671
+So, we run gcloud app browse.
+
+97
+00:13:28,480 --> 00:13:31,080
+This is where our app lives.
+
+98
+00:13:34,360 --> 00:13:36,746
+Let's click on that link,
+
+99
+00:13:40,260 --> 00:13:42,217
+in three, two, one.
+
+100
+00:13:47,100 --> 00:13:49,700
+So, this is my deployed app.
+
+101
+00:13:58,220 --> 00:14:03,177
+I hope you have enjoyed it. Thank
+you very much for watching.
+
+102
+00:14:03,260 --> 00:14:06,003
+Again, thank you for watching.
+
+103
+00:14:09,660 --> 00:14:12,972
+Thank you for watching my demo video on
+
+104
+00:14:12,972 --> 00:14:17,217
+how to deploy an application on Google App Engine.
+
+105
+00:14:20,640 --> 00:14:22,240
+Thanks. Bye.
+
